@@ -97,7 +97,7 @@ Each released item retains its question, visual inputs, answer, sub-goal graph, 
       <li>Resolve Easter Island to Chile and follow the date dependency to the relevant signed document.</li>
       <li>Identify Dong Biwu and retrieve the requested family appellation.</li>
     </ol>
-  </details>
+</details>
 
   <p class="paper-case__answer"><span>Verified answer</span><strong>landless gentry</strong></p>
 </div>

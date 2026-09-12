@@ -217,6 +217,68 @@
 
   Array.prototype.slice.call(article.querySelectorAll('.paper-gallery')).forEach(enhanceGallery);
 
+  function enhanceMomentMasonry(gallery) {
+    var figures = Array.prototype.slice.call(gallery.children).filter(function (item) {
+      return item.tagName === 'FIGURE';
+    });
+    if (figures.length < 2) return;
+
+    var masonryFramePending = false;
+
+    figures.forEach(function (figure) {
+      figure.style.gridRowEnd = 'span 24';
+    });
+    gallery.classList.add('is-masonry');
+
+    function resizeFigure(figure) {
+      var galleryStyle = window.getComputedStyle(gallery);
+      var rowHeight = parseFloat(galleryStyle.gridAutoRows) || 8;
+      var rowGap = parseFloat(galleryStyle.rowGap) || 12;
+      var image = figure.querySelector('img');
+      var caption = figure.querySelector('figcaption');
+      var figureHeight;
+
+      if (image && image.complete && image.naturalWidth > 0) {
+        figureHeight = figure.getBoundingClientRect().height;
+      } else {
+        var figureWidth = figure.getBoundingClientRect().width;
+        var captionHeight = caption ? caption.getBoundingClientRect().height : 0;
+        figureHeight = figureWidth * 1.25 + captionHeight;
+      }
+
+      var rowSpan = Math.max(
+        1,
+        Math.ceil((figureHeight + rowGap) / (rowHeight + rowGap))
+      );
+      figure.style.gridRowEnd = 'span ' + rowSpan;
+    }
+
+    function updateMasonry() {
+      masonryFramePending = false;
+      figures.forEach(resizeFigure);
+      schedulePagePosition();
+    }
+
+    function scheduleMasonry() {
+      if (masonryFramePending) return;
+      masonryFramePending = true;
+      window.requestAnimationFrame(updateMasonry);
+    }
+
+    figures.forEach(function (figure) {
+      var image = figure.querySelector('img');
+      if (!image) return;
+      image.addEventListener('load', scheduleMasonry);
+      image.addEventListener('error', scheduleMasonry);
+    });
+
+    window.addEventListener('resize', scheduleMasonry);
+    window.addEventListener('load', scheduleMasonry);
+    scheduleMasonry();
+  }
+
+  Array.prototype.slice.call(article.querySelectorAll('.moment-gallery')).forEach(enhanceMomentMasonry);
+
   var lightbox = document.getElementById('paper-lightbox');
   var lightboxImage = lightbox && lightbox.querySelector('.paper-lightbox__image');
   var lightboxCaption = lightbox && lightbox.querySelector('.paper-lightbox__caption');
