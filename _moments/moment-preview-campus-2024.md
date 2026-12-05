@@ -1,9 +1,6 @@
 ---
-layout: moment-post
 permalink: /blog/moment-preview-campus-2024/
 title: "[Preview] A Summer on Campus"
-author_profile: false
-moment_post: true
 moment_public: false
 moment_demo: true
 moment_date: 2024-07-05

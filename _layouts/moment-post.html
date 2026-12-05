@@ -10,90 +10,86 @@ layout: compress
   </head>
 
   <body
-    class="detail-page paper-detail-page moment-detail-page"
+    class="detail-page moment-detail-page"
     style="--moment-accent: {{ page.moment_accent | default: '#2563eb' }}; --moment-accent-alt: {{ page.moment_accent_alt | default: '#38bdf8' }};"
   >
     {% include browser-upgrade.html %}
+    {% include masthead.html %}
 
-    <div class="paper-detail-layout moment-detail-layout">
-      <aside class="paper-detail-sidebar moment-detail-sidebar" aria-label="Moment navigation">
-        <a class="paper-detail-home" href="{{ site.baseurl }}/blog/">
-          <span aria-hidden="true">&lt;</span>
-          <span>All Moments</span>
-        </a>
+    <main class="moment-detail-main" id="main" role="main">
+      <a class="moment-detail-back" href="{{ site.baseurl }}/blog/">
+        <span aria-hidden="true">←</span>
+        <span>All Moments</span>
+      </a>
 
-        <div class="moment-detail-date-card">
-          <time datetime="{{ page.moment_date | date_to_xmlschema }}">
-            <strong>{{ page.moment_date | date: "%-d" }}</strong>
-            <span>{{ page.moment_date | date: "%B %Y" }}</span>
+      <article class="paper-detail-article moment-detail-article">
+        <header class="moment-entry moment-detail-opening">
+          <time
+            class="moment-entry__date moment-detail-date"
+            datetime="{{ page.moment_date | date_to_xmlschema }}"
+            aria-label="{% if page.moment_location %}{{ page.moment_location }}, {% endif %}{{ page.moment_date | date: '%B %-d, %Y' }}"
+          >
+            <span class="moment-entry__day" aria-hidden="true">{{ page.moment_date | date: "%d" }}</span>
+            <span class="moment-entry__month" aria-hidden="true">{{ page.moment_date | date: "%b" }}</span>
+            {% if page.moment_location %}
+            <span class="moment-entry__location" aria-hidden="true">{{ page.moment_location }}</span>
+            {% endif %}
+            <span class="moment-detail-date__year" aria-hidden="true">{{ page.moment_date | date: "%Y" }}</span>
           </time>
-          {% if page.moment_location %}
-          <small>{{ page.moment_location }}</small>
-          {% endif %}
-        </div>
 
-        <a class="moment-detail-home-link" href="{{ site.baseurl }}/#about-me">HomePage</a>
+          <div
+            class="moment-card moment-detail-card"
+            style="--moment-cover-position: {{ page.moment_cover_position | default: 'center center' | escape }};"
+          >
+            <div class="moment-card__photo moment-detail-cover">
+              {% if page.moment_cover %}
+              <img
+                src="{{ page.moment_cover | prepend: site.baseurl }}"
+                alt="{{ page.moment_cover_alt | default: page.title }}"
+              >
+              {% else %}
+              <span class="moment-card__cover-placeholder" aria-hidden="true">M</span>
+              {% endif %}
 
-        <div class="paper-detail-position" data-detail-progress data-min-sections="2">
-          <span class="paper-detail-position__label">READING PROGRESS</span>
-          <div class="paper-detail-position__track" aria-hidden="true">
-            <span id="paper-position-bar"></span>
-          </div>
-        </div>
-
-        <nav class="paper-detail-toc" aria-label="Contents" data-detail-toc>
-          <span class="paper-detail-toc__label">CONTENTS</span>
-          <span class="paper-detail-toc__indicator" id="paper-toc-indicator" aria-hidden="true"></span>
-          <ol id="paper-toc-list"></ol>
-        </nav>
-      </aside>
-
-      <main class="paper-detail-main moment-detail-main" id="main" role="main">
-        <article class="paper-detail-article moment-detail-article">
-          {% if page.moment_cover %}
-          <figure class="paper-detail-hero moment-detail-hero">
-            <img
-              src="{{ page.moment_cover | prepend: site.baseurl }}"
-              alt="{{ page.moment_cover_alt | default: page.title }}"
-            >
-          </figure>
-          {% endif %}
-
-          <header class="moment-detail-header">
-            <span class="moment-detail-kicker">Moment · {{ page.moment_date | date: "%B %Y" }}</span>
-            <h1>{{ page.title }}</h1>
-            <span class="paper-detail-title-accent" aria-hidden="true"></span>
+              <h1 class="moment-card__title{% unless page.moment_card_title %} moment-card__title--fallback{% endunless %}">
+                {% if page.moment_card_title %}
+                  {% for title_line in page.moment_card_title %}
+                  <span class="moment-card__title-line{% if title_line.italic %} is-italic{% endif %}">
+                    {{ title_line.text }}
+                  </span>
+                  {% endfor %}
+                {% else %}
+                  <span class="moment-card__title-line">{{ page.title }}</span>
+                {% endif %}
+              </h1>
+            </div>
 
             {% if page.moment_summary %}
-            <p class="moment-detail-summary">{{ page.moment_summary }}</p>
-            {% endif %}
-
-            <div class="moment-detail-meta">
-              <time datetime="{{ page.moment_date | date_to_xmlschema }}">
-                {{ page.moment_date | date: "%B %-d, %Y" }}
-              </time>
-              {% if page.moment_location %}
-              <span>{{ page.moment_location }}</span>
-              {% endif %}
-            </div>
-
-            {% if page.moment_tags %}
-            <div class="moment-detail-tags" aria-label="Moment tags">
-              {% for tag in page.moment_tags %}
-              <span>{{ tag }}</span>
-              {% endfor %}
+            <div class="moment-card__body moment-detail-card__body">
+              <p class="moment-card__summary">{{ page.moment_summary }}</p>
             </div>
             {% endif %}
-          </header>
+          </div>
+        </header>
 
-          <div class="paper-detail-content moment-detail-content" id="paper-detail-content">
+        <div class="paper-detail-content moment-detail-content" id="paper-detail-content">
+          {% assign moment_body = content | strip %}
+          {% if moment_body != "" %}
+          <div class="moment-detail-prose">
             {{ content }}
+          </div>
+          {% endif %}
 
-            {% if page.moment_gallery and page.moment_gallery.size > 0 %}
-            <h2 id="gallery">Gallery</h2>
+          {% if page.moment_gallery and page.moment_gallery.size > 0 %}
+          <section class="moment-gallery-section" aria-labelledby="gallery">
+            <header class="moment-gallery-heading">
+              <h2 id="gallery">Photo Notes</h2>
+              <span>{{ page.moment_gallery.size }} frames</span>
+            </header>
+
             <div class="moment-gallery" aria-label="Moment photo gallery">
               {% for image in page.moment_gallery %}
-              <figure>
+              <figure class="moment-gallery__item blog-reveal">
                 <img
                   src="{{ image.src | prepend: site.baseurl }}"
                   alt="{{ image.alt | default: page.title }}"
@@ -106,11 +102,11 @@ layout: compress
               </figure>
               {% endfor %}
             </div>
-            {% endif %}
-          </div>
-        </article>
-      </main>
-    </div>
+          </section>
+          {% endif %}
+        </div>
+      </article>
+    </main>
 
     <div class="paper-lightbox" id="paper-lightbox" role="dialog" aria-modal="true" aria-label="Image preview" hidden>
       <button class="paper-lightbox__close" type="button" aria-label="Close image preview">×</button>
@@ -124,5 +120,6 @@ layout: compress
 
     {% include scripts.html %}
     <script src="{{ '/assets/js/paper-detail.js' | prepend: site.baseurl }}"></script>
+    <script src="{{ '/assets/js/moment.js' | prepend: site.baseurl }}"></script>
   </body>
 </html>

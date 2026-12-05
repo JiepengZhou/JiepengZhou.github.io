@@ -12,6 +12,8 @@ safe                    : false
 title                    : "Jiepeng Zhou"
 description              : "I am a second-year MPhil student in Data Science at the Hong Kong University of Science and Technology (Guangzhou). My research interests include agentic AI (DeepResearch, Video Understanding), Video Generation, and MLLM/LLM Distillation."
 repository               : "JiepengZhou/JiepengZhou.github.io"
+url                      : "https://jiepengzhou.github.io"
+baseurl                  : ""
 google_scholar_stats_use_cdn : true
 
 # google analytics
@@ -31,6 +33,7 @@ author:
   employer         :
   pubmed           : 
   googlescholar    : # "https://scholar.google.com/citations?user=YOUR_GOOGLE_SCHOLAR_ID"
+  xiaohongshu      : # "https://www.xiaohongshu.com/user/profile/YOUR_XIAOHONGSHU_ID"
   email            : "jzhou827@connect.hkust-gz.edu.cn"
   phone            : "13794132099"
   wechat           : "jaypern1128"
@@ -122,6 +125,13 @@ kramdown:
   smart_quotes: lsquo,rsquo,ldquo,rdquo
   enable_coderay: false
 
+# Content collections
+collections:
+  publications:
+    output: true
+  moments:
+    output: true
+
 # Defaults
 defaults:
   # _pages
@@ -131,6 +141,17 @@ defaults:
     values:
       layout: default
       author_profile: true
+  - scope:
+      path: ""
+      type: publications
+    values:
+      layout: paper-detail
+  - scope:
+      path: ""
+      type: moments
+    values:
+      layout: moment-post
+      author_profile: false
 
 
 # Sass/SCSS

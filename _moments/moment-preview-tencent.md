@@ -1,9 +1,6 @@
 ---
-layout: moment-post
 permalink: /blog/moment-preview-tencent/
 title: "[Preview] Notes from a Research Week"
-author_profile: false
-moment_post: true
 moment_public: false
 moment_demo: true
 moment_date: 2026-06-22

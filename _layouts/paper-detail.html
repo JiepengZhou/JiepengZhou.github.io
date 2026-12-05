@@ -10,6 +10,15 @@ layout: compress
   </head>
 
   <body class="detail-page paper-detail-page">
+    {% assign detail_title = page.title_html | default: page.paper_title | default: page.title %}
+    {% assign detail_image = page.image | default: page.hero_image %}
+    {% assign detail_image_alt = page.image_alt | default: page.hero_alt %}
+    {% assign detail_authors = page.paper_authors | default: page.authors_html %}
+    {% assign detail_venue = page.venue | default: page.paper_status %}
+    {% assign detail_rating = page.rating | default: page.paper_rank %}
+    {% assign detail_year = page.year | default: page.paper_venue %}
+    {% assign detail_url = page.paper_url | default: page.arxiv_url %}
+    {% assign detail_source = page.paper_source | default: "arXiv" %}
     {% include browser-upgrade.html %}
 
     <div class="paper-detail-layout">
@@ -25,14 +34,14 @@ layout: compress
             {{ page.paper_mark | default: 'P' }}
           </span>
           <span class="paper-detail-sidebar-copy">
-            <strong>{{ page.paper_short_name | default: page.paper_title | strip_html }}</strong>
-            {% if page.paper_status %}
-            <span>{{ page.paper_status }}</span>
+            <strong>{{ page.paper_short_name | default: detail_title | strip_html }}</strong>
+            {% if detail_venue %}
+            <span>{{ detail_venue }}</span>
             {% endif %}
-            {% if page.paper_rank %}
-            <small>{{ page.paper_rank }}</small>
-            {% elsif page.paper_venue %}
-            <small>{{ page.paper_venue }}</small>
+            {% if detail_rating %}
+            <small>{{ detail_rating }}</small>
+            {% elsif detail_year %}
+            <small>{{ detail_year }}</small>
             {% endif %}
           </span>
         </div>
@@ -54,37 +63,41 @@ layout: compress
 
       <main class="paper-detail-main" id="main" role="main">
         <article class="paper-detail-article">
-          {% if page.hero_image %}
+          {% if detail_image %}
           <figure class="paper-detail-hero">
-            <img src="{{ page.hero_image | prepend: site.baseurl }}" alt="{{ page.hero_alt | default: page.paper_title | strip_html }}">
+            <img src="{{ detail_image | prepend: site.baseurl }}" alt="{{ detail_image_alt | default: detail_title | strip_html }}">
           </figure>
           {% endif %}
 
           <header class="paper-detail-header">
-            <h1>{{ page.paper_title | default: page.title }}</h1>
+            <h1>{{ detail_title }}</h1>
             {% if page.paper_subtitle %}
             <p class="paper-detail-subtitle">{{ page.paper_subtitle }}</p>
             {% endif %}
             <span class="paper-detail-title-accent" aria-hidden="true"></span>
 
-            {% if page.paper_authors %}
-            <p class="paper-detail-authors">{{ page.paper_authors }}</p>
+            {% if detail_authors %}
+            <p class="paper-detail-authors">{{ detail_authors }}</p>
             {% endif %}
 
             <div class="paper-detail-meta" aria-label="Paper information">
-              {% if page.paper_status %}
-              <span class="paper-detail-badge paper-detail-badge--status">{{ page.paper_status }}</span>
+              {% if detail_venue %}
+              <span class="paper-detail-badge{% if page.tech_report %} paper-detail-badge--report{% elsif page.preprint %}{% else %} paper-detail-badge--status{% endif %}">{{ detail_venue }}</span>
               {% endif %}
-              {% if page.paper_venue %}
-              <span class="paper-detail-badge">{{ page.paper_venue }}</span>
+              {% if detail_year %}
+              <span class="paper-detail-badge">{{ detail_year }}</span>
               {% endif %}
-              {% if page.paper_rank %}
-              <span class="paper-detail-badge">{{ page.paper_rank }}</span>
+              {% if detail_rating %}
+              <span class="paper-detail-badge">{{ detail_rating }}</span>
               {% endif %}
-              {% if page.paper_url %}
-              <a class="paper-detail-paper-link" href="{{ page.paper_url }}" target="_blank" rel="noopener">
+              {% if detail_url %}
+              <a class="paper-detail-paper-link" href="{{ detail_url }}" target="_blank" rel="noopener">
+                {% if page.paper_url %}
+                <i class="fas fa-book-open" aria-hidden="true"></i>
+                {% else %}
                 <span class="pub-btn__logo pub-btn__logo--arxiv" aria-hidden="true"></span>
-                <span>arXiv</span>
+                {% endif %}
+                <span>{{ detail_source }}</span>
               </a>
               {% endif %}
               {% for topic in page.paper_topics %}

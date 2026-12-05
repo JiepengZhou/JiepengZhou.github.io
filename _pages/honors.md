@@ -53,5 +53,5 @@ author_profile: true
       <div class="edu-item__date">2022.12</div>
     </div>
   </div>
-  <button class="kv-view-all" onclick="var list=this.previousElementSibling;var open=list.style.display!=='none';list.style.display=open?'none':'block';this.textContent=open?'View All Awards':'Collapse';">View All Awards</button>
+  <button class="kv-view-all" onclick="var list=this.previousElementSibling;var open=list.style.display!=='none';list.style.display=open?'none':'flex';this.textContent=open?'View All Awards':'Collapse';">View All Awards</button>
 </div>

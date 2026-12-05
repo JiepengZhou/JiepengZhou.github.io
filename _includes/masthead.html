@@ -4,13 +4,35 @@
       <nav id="site-nav" class="greedy-nav">
         <button><div class="navicon"></div></button>
         <ul class="visible-links">
-          <li class="masthead__menu-item masthead__menu-item--lg masthead__menu-home-item"><a href="#about-me">Jiepeng</a></li>
+          <li class="masthead__menu-item masthead__menu-item--lg masthead__menu-home-item"><a href="{{ site.baseurl }}/#about-me">Jiepeng</a></li>
           {% for link in site.data.navigation.main %}
             <li class="masthead__menu-item"><a href="{{ domain }}{{ link.url }}">{{ link.title }}</a></li>
           {% endfor %}
         </ul>
         <ul class="hidden-links hidden"></ul>
       </nav>
+      <a class="masthead__mobile-brand" href="{{ site.baseurl }}/#about-me">Jiepeng</a>
+      <div class="masthead__mobile-nav">
+        <button
+          class="masthead__mobile-menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-site-links"
+          aria-label="Open navigation"
+          data-mobile-nav-toggle
+        >
+          <span class="masthead__mobile-menu-icon" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+        <ul class="masthead__mobile-links" id="mobile-site-links" aria-hidden="true" data-mobile-nav-menu>
+          {% for link in site.data.navigation.main %}
+            <li><a href="{{ domain }}{{ link.url }}" tabindex="-1">{{ link.title }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
       <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
         <svg class="theme-toggle__icon" viewBox="0 0 24 24" aria-hidden="true">
           <path class="theme-toggle__moon" d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"></path>
@@ -51,6 +73,57 @@
   });
 
   applyTheme(document.documentElement.getAttribute('data-theme') || 'light', false);
+})();
+</script>
+<script>
+(function(){
+  var toggle = document.querySelector('[data-mobile-nav-toggle]');
+  var menu = document.querySelector('[data-mobile-nav-menu]');
+  if (!toggle || !menu) return;
+
+  var links = Array.prototype.slice.call(menu.querySelectorAll('a'));
+
+  function setOpen(open, restoreFocus) {
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    toggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+    menu.setAttribute('aria-hidden', open ? 'false' : 'true');
+    menu.classList.toggle('is-open', open);
+    links.forEach(function(link) {
+      if (open) {
+        link.removeAttribute('tabindex');
+      } else {
+        link.setAttribute('tabindex', '-1');
+      }
+    });
+    if (!open && restoreFocus) toggle.focus();
+  }
+
+  toggle.addEventListener('click', function(event) {
+    event.stopPropagation();
+    setOpen(toggle.getAttribute('aria-expanded') !== 'true', false);
+  });
+
+  document.addEventListener('click', function(event) {
+    if (event.target.closest('[data-mobile-nav-menu] a')) {
+      setOpen(false, false);
+    }
+  }, true);
+
+  document.addEventListener('click', function(event) {
+    if (toggle.getAttribute('aria-expanded') !== 'true') return;
+    if (event.target.closest('.masthead__mobile-nav')) return;
+    setOpen(false, false);
+  });
+
+  document.addEventListener('keydown', function(event) {
+    if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+      setOpen(false, true);
+    }
+  });
+
+  window.addEventListener('resize', function() {
+    if (window.innerWidth > 600) setOpen(false, false);
+  });
 })();
 </script>
 <script>

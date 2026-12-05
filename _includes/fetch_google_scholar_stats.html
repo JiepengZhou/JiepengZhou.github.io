@@ -1,19 +1,75 @@
 <script>
-    $(document).ready(function () {
-        {% if site.google_scholar_stats_use_cdn %}
-        var gsDataBaseUrl = 'https://cdn.jsdelivr.net/gh/{{ site.repository }}@'
-        {% else %}
-        var gsDataBaseUrl = 'https://raw.githubusercontent.com/{{ site.repository }}/'
-        {% endif %}
-        $.getJSON(gsDataBaseUrl + "google-scholar-stats/gs_data.json", function (data) {
-            var totalCitation = data['citedby']
-            document.getElementById('total_cit').innerHTML = totalCitation;
-            var citationEles = document.getElementsByClassName('show_paper_citations')
-            Array.prototype.forEach.call(citationEles, element => {
-                var paperId = element.getAttribute('data')
-                var numCitations = data['publications'][paperId]['num_citations']
-                element.innerHTML = '| Citations: ' + numCitations;
-            });
-        });
+(function () {
+  var citationElements = Array.prototype.slice.call(
+    document.querySelectorAll('[data-scholar-citation]')
+  );
+  var totalElement = document.getElementById('total_cit');
+  if (!citationElements.length && !totalElement) return;
+
+  function normalizeTitle(value) {
+    var title = String(value || '').toLowerCase();
+    if (title.normalize) title = title.normalize('NFKD');
+    return title
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^a-z0-9]+/g, '');
+  }
+
+  function citationMap(data) {
+    var map = {};
+    var byTitle = data && data.publications_by_title;
+    var publications = data && data.publications;
+
+    if (byTitle && typeof byTitle === 'object') {
+      Object.keys(byTitle).forEach(function (key) {
+        map[normalizeTitle(key)] = byTitle[key];
+      });
+    }
+
+    if (publications && typeof publications === 'object') {
+      Object.keys(publications).forEach(function (key) {
+        var publication = publications[key] || {};
+        var title = publication.bib && publication.bib.title;
+        if (title) map[normalizeTitle(title)] = publication;
+      });
+    }
+    return map;
+  }
+
+  {% if site.google_scholar_stats_use_cdn %}
+  var dataUrl = 'https://cdn.jsdelivr.net/gh/{{ site.repository }}@google-scholar-stats/gs_data.json';
+  {% else %}
+  var dataUrl = 'https://raw.githubusercontent.com/{{ site.repository }}/google-scholar-stats/gs_data.json';
+  {% endif %}
+
+  fetch(dataUrl)
+    .then(function (response) {
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      return response.json();
     })
+    .then(function (data) {
+      var citations = citationMap(data);
+
+      if (totalElement && Number.isFinite(Number(data.citedby))) {
+        totalElement.textContent = String(Number(data.citedby));
+      }
+
+      citationElements.forEach(function (element) {
+        var title = element.getAttribute('data-scholar-title');
+        var record = citations[normalizeTitle(title)];
+        var count = record && Number(record.num_citations);
+        var countElement = element.querySelector('[data-scholar-count]');
+
+        if (!countElement || !Number.isFinite(count)) return;
+        countElement.textContent = String(count);
+        element.setAttribute('aria-label', 'Google Scholar citations: ' + count);
+      });
+    })
+    .catch(function () {
+      citationElements.forEach(function (element) {
+        var countElement = element.querySelector('[data-scholar-count]');
+        if (countElement) countElement.textContent = '/';
+        element.setAttribute('aria-label', 'Google Scholar citations: unavailable');
+      });
+    });
+})();
 </script>

@@ -1,0 +1,116 @@
+<dialog
+  class="publication-dialog"
+  id="publication-dialog"
+  data-baseurl="{{ site.baseurl }}"
+  aria-labelledby="publication-dialog-label"
+>
+  <div class="publication-dialog__shell">
+    <div class="publication-dialog__mobile-toolbar">
+      <span>Paper preview</span>
+      <button
+        class="publication-dialog__mobile-close"
+        type="button"
+        data-publication-close
+        aria-label="Close paper preview"
+        title="Close"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <h2 class="visually-hidden" id="publication-dialog-label">Paper preview</h2>
+
+    <div class="publication-dialog__scroll" data-publication-scroll>
+      <div class="publication-dialog__status" data-publication-status role="status" aria-live="polite">
+        Loading paper details…
+      </div>
+      <div class="publication-dialog__content" data-publication-content></div>
+    </div>
+  </div>
+</dialog>
+
+<dialog
+  class="paper-reader"
+  id="paper-reader"
+  aria-labelledby="paper-reader-title"
+>
+  <div class="paper-reader__shell">
+    <h2 class="visually-hidden" id="paper-reader-title" data-paper-reader-title>Paper PDF</h2>
+
+    <header class="paper-reader__toolbar">
+      <div class="paper-reader__pagination" aria-label="PDF pages">
+        <button type="button" data-paper-reader-previous aria-label="Previous page" title="Previous page">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <span data-paper-reader-page aria-live="polite">— / —</span>
+        <button type="button" data-paper-reader-next aria-label="Next page" title="Next page">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+        <span class="paper-reader__loading-slot" data-paper-reader-loading role="status" aria-label="Loading PDF">
+          <i class="paper-reader__spinner" aria-hidden="true"></i>
+        </span>
+      </div>
+
+      <div class="paper-reader__zoom" aria-label="PDF zoom">
+        <button type="button" data-paper-reader-zoom-out aria-label="Zoom out" title="Zoom out">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg>
+        </button>
+        <button class="paper-reader__scale" type="button" data-paper-reader-reset aria-label="Reset zoom" title="Reset zoom">100%</button>
+        <button type="button" data-paper-reader-zoom-in aria-label="Zoom in" title="Zoom in">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+        <button type="button" data-paper-reader-fit aria-label="Fit whole page" title="Fit whole page">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+        </button>
+      </div>
+
+      <div class="paper-reader__actions">
+        <a data-paper-reader-open href="#" target="_blank" rel="noopener" aria-label="Open PDF in a new tab" title="Open PDF in a new tab">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7M10 14 21 3M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg>
+        </a>
+        <button type="button" data-paper-reader-close aria-label="Close PDF reader" title="Close">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="paper-reader__viewport" data-paper-reader-viewport tabindex="0" aria-label="Paper document">
+      <div class="paper-reader__message" data-paper-reader-message role="status">
+        <span class="paper-reader__message-spinner" aria-hidden="true"></span>
+        <p data-paper-reader-message-text>Loading PDF…</p>
+        <button type="button" data-paper-reader-retry hidden>Try again</button>
+        <a data-paper-reader-message-open href="#" target="_blank" rel="noopener" hidden>Open PDF</a>
+      </div>
+      <canvas data-paper-reader-canvas aria-label="Rendered PDF page"></canvas>
+    </div>
+  </div>
+</dialog>
+
+{% assign publications = include.publications | default: site.publications %}
+<script id="publication-data" type="application/json">
+[
+  {% for publication in publications %}
+  {
+    "id": {{ publication.publication_id | jsonify }},
+    "title": {{ publication.title | jsonify }},
+    "title_html": {{ publication.title_html | jsonify }},
+    "short_name": {{ publication.paper_short_name | jsonify }},
+    "image": {{ publication.image | jsonify }},
+    "image_alt": {{ publication.image_alt | jsonify }},
+    "authors_html": {{ publication.authors_html | jsonify }},
+    "abstract": {{ publication.paper_abstract | jsonify }},
+    "topics": {{ publication.paper_topics | jsonify }},
+    "venue": {{ publication.venue | jsonify }},
+    "rating": {{ publication.rating | jsonify }},
+    "preprint": {{ publication.preprint | jsonify }},
+    "tech_report": {{ publication.tech_report | jsonify }},
+    "arxiv_url": {{ publication.arxiv_url | jsonify }},
+    "paper_url": {{ publication.paper_url | jsonify }},
+    "pdf_url": {{ publication.pdf_url | jsonify }},
+    "paper_source": {{ publication.paper_source | jsonify }},
+    "detail_url": {{ publication.url | jsonify }},
+    "scholar_title": {{ publication.scholar_title | jsonify }},
+    "bibtex": {{ publication.bibtex | jsonify }}
+  }{% unless forloop.last %},{% endunless %}
+  {% endfor %}
+]
+</script>

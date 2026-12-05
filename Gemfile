@@ -1,5 +1,9 @@
 source "https://rubygems.org"
 
+# GitHub Pages forces safe mode, so preload the Ruby 4 compatibility shim
+# before Jekyll/Liquid starts instead of relying only on _plugins.
+require_relative "_plugins/ruby4_compat"
+
 # Ruby 3.4+ 不再内置这些库，Jekyll 3.9 / liquid 需要显式依赖
 gem "csv"
 gem "bigdecimal"

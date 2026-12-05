@@ -1,0 +1,113 @@
+{% assign publication = include.publication %}
+{% assign publication_id = publication.publication_id | default: publication.id %}
+{% assign current_page_url = page.url | relative_url %}
+{% if publication.paper_url %}
+  {% assign primary_url = publication.paper_url %}
+  {% assign primary_label = publication.paper_source | default: "Paper" %}
+  {% assign primary_kind = "paper" %}
+{% else %}
+  {% assign primary_url = publication.arxiv_url %}
+  {% assign primary_label = "arXiv" %}
+  {% assign primary_kind = "arxiv" %}
+{% endif %}
+<article
+  class="pub-card"
+  id="publication-{{ publication_id }}"
+  data-publication-card
+  data-publication-id="{{ publication_id }}"
+>
+  <div class="pub-card__thumb">
+    <img
+      class="pub-card__thumb-image{% if publication.image_fit %} pub-card__thumb-image--{{ publication.image_fit }}{% endif %}"
+      src="{{ publication.image | prepend: site.baseurl }}"
+      alt="{{ publication.image_alt | escape }}"
+      loading="lazy"
+      decoding="async"
+    >
+  </div>
+
+  <div class="pub-card__body">
+    <div class="pub-card__badges" aria-label="Publication status">
+      <span class="pub-card__badge{% if publication.tech_report %} pub-card__badge--report{% elsif publication.preprint %} pub-card__badge--preprint{% else %} pub-card__badge--venue{% endif %}">
+        {{ publication.venue }}
+      </span>
+      {% if publication.rating %}
+      <span class="pub-card__badge pub-card__badge--rating">{{ publication.rating }}</span>
+      {% endif %}
+    </div>
+
+    <h3 class="pub-card__title">
+      {% if include.interactive %}
+      <button
+        class="pub-card__title-button"
+        type="button"
+        data-publication-open="{{ publication_id }}"
+        aria-haspopup="dialog"
+        aria-label="Preview paper: {{ publication.title | escape }}"
+      >
+        {{ publication.title_html }}
+      </button>
+      {% else %}
+      <span class="pub-card__title-text">{{ publication.title_html }}</span>
+      {% endif %}
+    </h3>
+
+    <div class="pub-card__authors">{{ publication.authors_html }}</div>
+
+    <div class="pub-card__footer">
+      <div class="pub-card__resources" aria-label="Paper resources">
+        <a
+          class="pub-card__resource pub-card__resource--{{ primary_kind }}{% unless primary_url %} is-fallback{% endunless %}"
+          href="{% if primary_url %}{{ primary_url }}{% else %}{{ current_page_url }}{% endif %}"
+          {% if primary_url %}
+          target="_blank"
+          rel="noopener"
+          {% endif %}
+          aria-label="Open {{ publication.title | escape }} on {{ primary_label }}"
+          title="{% if primary_url %}Open on {{ primary_label }}{% else %}{{ primary_label }} link coming soon{% endif %}"
+        >
+          {% if primary_kind == "paper" %}
+          <i class="fas fa-book-open" aria-hidden="true"></i>
+          {% else %}
+          <span class="pub-btn__logo pub-btn__logo--arxiv" aria-hidden="true"></span>
+          {% endif %}
+          <span>{{ primary_label }}</span>
+        </a>
+
+        <a
+          class="pub-card__resource pub-card__resource--scholar pub-card__citation"
+          href="https://scholar.google.com/scholar?q={{ publication.scholar_title | url_encode }}"
+          target="_blank"
+          rel="noopener"
+          data-scholar-citation
+          data-scholar-title="{{ publication.scholar_title | escape }}"
+          aria-label="Google Scholar citations: unavailable"
+          title="Google Scholar citations"
+        >
+          <i class="ai ai-google-scholar" aria-hidden="true"></i>
+          <span data-scholar-count>/</span>
+        </a>
+
+        <span class="pub-card__cite-wrap">
+          <button
+            class="pub-card__resource pub-card__resource--cite pub-card__cite"
+            type="button"
+            data-publication-cite="{{ publication_id }}"
+            aria-label="{% if publication.bibtex != empty %}Copy citation for {{ publication.title | escape }}{% else %}Citation coming soon for {{ publication.title | escape }}{% endif %}"
+            aria-describedby="publication-citation-{{ publication_id }}"
+          >
+            <i class="fas fa-copy" aria-hidden="true"></i>
+            <span data-cite-label>Cite</span>
+          </button>
+          <pre
+            class="pub-card__citation-preview"
+            id="publication-citation-{{ publication_id }}"
+            role="region"
+            tabindex="0"
+            aria-label="Citation text"
+          ><code class="nohighlight">{% if publication.bibtex != empty %}{{ publication.bibtex | escape }}{% else %}Citation coming soon.{% endif %}</code></pre>
+        </span>
+      </div>
+    </div>
+  </div>
+</article>

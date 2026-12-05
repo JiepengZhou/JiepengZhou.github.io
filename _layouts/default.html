@@ -27,14 +27,9 @@ layout: compress
       </article>
     </div>
 
+    {% unless page.url == "/" or page.url == "/publications/" %}
     <footer class="site-bottom" role="contentinfo">
       <div class="site-bottom__inner">
-        <div class="site-bottom__quote">
-          <span class="site-bottom__quote-mark">“</span>
-          <span class="site-bottom__quote-text">Embrace all that unfolds, and keep striving to become better.</span>
-          <span class="site-bottom__quote-mark">”</span>
-        </div>
-
         <div class="site-bottom__meta">
           <div class="site-bottom__copyright">
             &copy; {{ site.time | date: "%Y" }} {{ site.author.name | default: site.title }}
@@ -45,6 +40,7 @@ layout: compress
         </div>
       </div>
     </footer>
+    {% endunless %}
 
     {% include scripts.html %}
 
@@ -77,7 +73,7 @@ layout: compress
         try {
           var url = new URL(link.href, location.href);
           if (url.origin !== location.origin ||
-              !/(?:^|\/)(?:paper-detail|intern-detail)\//.test(url.pathname)) return;
+              !/(?:^|\/)paper-detail\//.test(url.pathname)) return;
           window.sessionStorage.setItem(DETAIL_RETURN_KEY, JSON.stringify({
             path: location.pathname,
             x: window.scrollX || 0,
@@ -190,9 +186,9 @@ layout: compress
     (function(){
       var main = document.getElementById('main');
       var sidebar = main && main.querySelector('.sidebar');
-      var homeSection = main && main.querySelector('.home-section');
+      var responsiveSidebarContent = main && main.querySelector('.home-section, .publication-archive');
       var footer = document.querySelector('.site-bottom');
-      if (!sidebar || !homeSection || !footer) return;
+      if (!sidebar || !responsiveSidebarContent || !footer) return;
 
       var framePending = false;
       function updateSidebarBottom() {
@@ -230,27 +226,29 @@ layout: compress
     </script>
     <script>
     (function(){
-      var firstSection = document.querySelector('.home-section');
-      var home = firstSection && firstSection.closest('.page__content');
-      if (!home || !('IntersectionObserver' in window)) return;
+      var content = document.querySelector('.page__content');
+      if (!content || !('IntersectionObserver' in window)) return;
 
-      var targets = home.querySelectorAll(
-        '.home-section, .pub-card, .edu-item, .intern-entry, .kv-item'
+      function updateRevealState(entry) {
+        var element = entry.target;
+        if (entry.isIntersecting) {
+          element.classList.add('scroll-reveal--visible');
+          return;
+        }
+
+        element.classList.remove('scroll-reveal--visible');
+        element.classList.toggle(
+          'scroll-reveal--from-top',
+          entry.boundingClientRect.top < 0
+        );
+      }
+
+      var targets = content.querySelectorAll(
+        '.home-section, .edu-item, .intern-entry, .kv-item'
       );
-
       var revealObserver = new IntersectionObserver(function(entries){
         entries.forEach(function(entry){
-          var element = entry.target;
-          if (entry.isIntersecting) {
-            element.classList.add('scroll-reveal--visible');
-            return;
-          }
-
-          element.classList.remove('scroll-reveal--visible');
-          element.classList.toggle(
-            'scroll-reveal--from-top',
-            entry.boundingClientRect.top < 0
-          );
+          updateRevealState(entry);
         });
       }, {
         threshold: 0.01,
@@ -261,6 +259,33 @@ layout: compress
         element.classList.add('scroll-reveal');
         element.style.setProperty('--scroll-reveal-delay', (index % 4) * 35 + 'ms');
         revealObserver.observe(element);
+      });
+
+      var publicationCards = Array.prototype.slice.call(
+        content.querySelectorAll('.pub-card')
+      );
+      if (!publicationCards.length) return;
+
+      var publicationObserver = new IntersectionObserver(function(entries){
+        entries.forEach(function(entry){
+          updateRevealState(entry);
+        });
+      }, {
+        threshold: 0.08,
+        rootMargin: '0px 0px -8% 0px'
+      });
+
+      publicationCards.forEach(function(card, index){
+        card.classList.add('scroll-reveal');
+        card.style.setProperty('--scroll-reveal-delay', Math.min(index, 5) * 75 + 'ms');
+      });
+
+      window.requestAnimationFrame(function(){
+        window.requestAnimationFrame(function(){
+          publicationCards.forEach(function(card){
+            publicationObserver.observe(card);
+          });
+        });
       });
     })();
     </script>

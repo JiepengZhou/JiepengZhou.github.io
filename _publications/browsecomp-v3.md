@@ -1,20 +1,34 @@
 ---
-layout: paper-detail
 permalink: /paper-detail/bcv3-en/
-title: "BrowseComp-V3 - Paper Detail"
-paper_title: "BrowseComp-V<sup>3</sup>: A Visual, Vertical, and Verifiable Benchmark for Multimodal Browsing Agents"
+publication_id: browsecomp-v3
+order: 30
+featured: true
+title: "BrowseComp-V³: A Visual, Vertical, and Verifiable Benchmark for Multimodal Browsing Agents"
+title_html: "BrowseComp-V<sup>3</sup>: A Visual, Vertical, and Verifiable Benchmark for Multimodal Browsing Agents"
 paper_mark: "V³"
 paper_short_name: "BrowseComp-V³"
+authors_html: >-
+  Huanyao Zhang, <strong class="pub-card__self">Jiepeng Zhou</strong>, Bo Li, Bowen Zhou, Yanzhe Shan, ...
+  <span class="pub-card__more-authors">+20</span>
 paper_authors: "Huanyao Zhang, <strong>Jiepeng Zhou</strong>, Bo Li, Bowen Zhou, Yanzhe Shan, Zhiyong Cao, Jiaoyang Chen, Yuqian Han, Zinan Sheng, Zhengwei Tao, Hao Liang, Jialong Wu, Yang Shi, Yuanpeng He, Jiaye Lin, Qintong Zhang, Guochen Yan, Runhao Zhao, Zhengpin Li, Xiaohan Yu, Lang Mei, Chong Chen, Wentao Zhang, Bin CUI."
-paper_status: "arXiv Preprint"
-paper_venue: "2026"
-paper_url: "https://arxiv.org/abs/2602.12876"
+venue: "Arxiv Preprint"
+preprint: true
+year: 2026
+arxiv_url: "https://arxiv.org/abs/2602.12876"
+scholar_title: "BrowseComp-V3: A Visual, Vertical, and Verifiable Benchmark for Multimodal Browsing Agents"
+bibtex: |-
+  @article{zhang2026browsecomp,
+    title={BrowseComp-$ V\^{} 3$: A Visual, Vertical, and Verifiable Benchmark for Multimodal Browsing Agents},
+    author={Zhang, Huanyao and Zhou, Jiepeng and Li, Bo and Zhou, Bowen and Shan, Yanzhe and Lu, Haishan and Cao, Zhiyong and Chen, Jiaoyang and Han, Yuqian and Sheng, Zinan and others},
+    journal={arXiv preprint arXiv:2602.12876},
+    year={2026}
+  }
 paper_topics:
   - "Search Agent"
   - "Multimodal Browsing"
   - "Benchmark"
-hero_image: "/images/Papers/BCV3/BCV3.png"
-hero_alt: "BrowseComp-V3 benchmark construction and evaluation framework"
+image: "/images/Papers/BCV3/BCV3.png"
+image_alt: "BrowseComp-V3 benchmark construction and evaluation framework"
 ---
 
 ## Overview

@@ -1,9 +1,6 @@
 ---
-layout: moment-post
 permalink: /blog/moment-preview-jd/
 title: "My Days at JD"
-author_profile: false
-moment_post: true
 moment_public: true
 moment_demo: false
 moment_date: 2026-05-08
@@ -11,6 +8,11 @@ moment_location: "Beijing"
 moment_summary: "Beijing was where work first found me, and ordinary days began to feel like a life of my own."
 moment_cover: "/images/blog/JD/cover.jpg"
 moment_cover_alt: "JD"
+moment_cover_position: "center 42%"
+moment_card_title:
+  - text: "My Days"
+  - text: "at JD"
+    italic: true
 moment_accent: "#246BC1"
 moment_accent_alt: "#FF8A5B"
 moment_tags:

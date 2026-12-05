@@ -13,7 +13,7 @@ author_profile: true
     </div>
     <div class="edu-item__main">
       <div class="edu-item__title">HKUST(GZ) - Information Hub - Data Science and Analysis</div>
-      <div class="edu-item__sub">MPhil | Supervised by <a href="https://sites.google.com/ucsc.edu/jiahengwei">Prof. Jiaheng Wei</a></div>
+      <div class="edu-item__sub">MPhil</div>
     </div>
     <div class="edu-item__date">Sep 2025 - June 2027</div>
   </div>

@@ -1,9 +1,6 @@
 ---
-layout: moment-post
 permalink: /blog/moment-preview-sports/
 title: "[Preview] Back on the Track"
-author_profile: false
-moment_post: true
 moment_public: false
 moment_demo: true
 moment_date: 2025-09-08

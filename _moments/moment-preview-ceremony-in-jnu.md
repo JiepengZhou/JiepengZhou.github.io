@@ -1,9 +1,6 @@
 ---
-layout: moment-post
 permalink: /blog/moment-preview-jnu/
 title: "Ceremony in JNU."
-author_profile: false
-moment_post: true
 moment_public: true
 moment_demo: false
 moment_date: 2025-06-15
@@ -11,6 +8,11 @@ moment_location: "Guangzhou"
 moment_summary: "Caps in the June light, a campus folding four years into one afternoon."
 moment_cover: "/images/blog/Ceremony/cover.JPG"
 moment_cover_alt: "Ceremony in JNU"
+moment_cover_position: "center center"
+moment_card_title:
+  - text: "Ceremony"
+  - text: "in JNU."
+    italic: true
 moment_accent: "#006D7E"
 moment_accent_alt: "#168E9E"
 moment_tags:

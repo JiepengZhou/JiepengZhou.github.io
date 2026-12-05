@@ -1,9 +1,6 @@
 ---
-layout: moment-post
 permalink: /blog/moment-preview-winter/
 title: "[Preview] Winter Notes"
-author_profile: false
-moment_post: true
 moment_public: false
 moment_demo: true
 moment_date: 2024-12-28

@@ -9,5 +9,5 @@
   <rect width="900" height="900" fill="url(#bg)"/>
   <rect x="150" y="150" width="600" height="600" rx="110" fill="#fff" opacity=".16" transform="rotate(12 450 450)"/>
   <circle cx="450" cy="450" r="190" fill="#fff" opacity=".16"/>
-  <text x="450" y="790" text-anchor="middle" fill="#fff" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="30" font-weight="700">SQUARE PHOTO · 900 × 900</text>
+  <text x="450" y="790" text-anchor="middle" fill="#fff" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="30" font-weight="700">SQUARE PHOTO - 900 x 900</text>
 </svg>

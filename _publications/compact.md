@@ -1,20 +1,32 @@
 ---
-layout: paper-detail
 permalink: /paper-detail/compact-en/
-title: "COMPACT - Paper Detail"
-paper_title: "“The Whole Is Greater Than the Sum of Its Parts”: A Compatibility-Aware Multi-Teacher CoT Distillation Framework"
+publication_id: compact
+order: 60
+title: "“The Whole Is Greater Than the Sum of Its Parts”: A Compatibility-Aware Multi-Teacher CoT Distillation Framework"
+title_html: "“The Whole Is Greater Than the Sum of Its Parts”: A Compatibility-Aware Multi-Teacher CoT Distillation Framework"
 paper_mark: "CMP"
 paper_short_name: "COMPACT"
+authors_html: >-
+  Jin Cui*, Jiaqi Guo*, Ruixuan Yang, Jiayi Lu, <strong class="pub-card__self">Jiepeng Zhou</strong>, ...
+  <span class="pub-card__more-authors">+4</span>
 paper_authors: "Jin Cui*, Jiaqi Guo*, Ruixuan Yang, Jiayi Lu, <strong>Jiepeng Zhou</strong>, Jiajun Xu, Jiangcheng Song, Boran Zhao, Pengju Ren."
-paper_status: "IJCAI 2026"
-paper_rank: "CCF B"
-paper_url: "https://arxiv.org/abs/2601.13992"
+venue: "Arxiv Preprint"
+preprint: true
+arxiv_url: "https://arxiv.org/abs/2601.13992"
+scholar_title: "The Whole Is Greater Than the Sum of Its Parts: A Compatibility-Aware Multi-Teacher CoT Distillation Framework"
+bibtex: |-
+  @article{cui2026whole,
+    title={" The Whole Is Greater Than the Sum of Its Parts": A Compatibility-Aware Multi-Teacher CoT Distillation Framework},
+    author={Cui, Jin and Guo, Jiaqi and Yang, Ruixuan and Lu, Jiayi and Zhou, Jiepeng and Xu, Jiajun and Song, Jiangcheng and Zhao, Boran and Ren, Pengju},
+    journal={arXiv preprint arXiv:2601.13992},
+    year={2026}
+  }
 paper_topics:
   - "Knowledge Distillation"
   - "Multi-Teacher Learning"
   - "Chain-of-Thought"
-hero_image: "/images/Papers/compact.png"
-hero_alt: "COMPACT compatibility-aware multi-teacher chain-of-thought distillation framework"
+image: "/images/Papers/compact.png"
+image_alt: "COMPACT compatibility-aware multi-teacher chain-of-thought distillation framework"
 ---
 
 ## Overview
