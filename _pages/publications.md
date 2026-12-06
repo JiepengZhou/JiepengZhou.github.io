@@ -35,7 +35,7 @@ This page renders the full publication and intellectual-property archive.
     </header>
 
     <article class="intellectual-property-card intellectual-property-card--single">
-      <h3><a href="{{ '/paper-detail/bhl-en/' | relative_url }}">BHL: A Method for Identifying Generative Long Text</a></h3>
+      <h3>BHL: A Method for Identifying Generative Long Text</h3>
       <p>A hierarchical attention mechanism distinguishes AI-generated long text from human-written text.</p>
       <p class="intellectual-property-card__meta">
         <span>Granted</span>
