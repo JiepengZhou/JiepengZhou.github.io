@@ -8,12 +8,12 @@ title_html: "BrowseComp-V<sup>3</sup>: A Visual, Vertical, and Verifiable Benchm
 paper_mark: "V³"
 paper_short_name: "BrowseComp-V³"
 authors_html: >-
-  Huanyao Zhang, <strong class="pub-card__self">Jiepeng Zhou</strong>, Bo Li, Bowen Zhou, Yanzhe Shan, ...
-  <span class="pub-card__more-authors">+20</span>
-paper_authors: "Huanyao Zhang, <strong>Jiepeng Zhou</strong>, Bo Li, Bowen Zhou, Yanzhe Shan, Zhiyong Cao, Jiaoyang Chen, Yuqian Han, Zinan Sheng, Zhengwei Tao, Hao Liang, Jialong Wu, Yang Shi, Yuanpeng He, Jiaye Lin, Qintong Zhang, Guochen Yan, Runhao Zhao, Zhengpin Li, Xiaohan Yu, Lang Mei, Chong Chen, Wentao Zhang, Bin CUI."
-venue: "Arxiv Preprint"
-preprint: true
-year: 2026
+  Huanyao Zhang*, <strong class="pub-card__self">Jiepeng Zhou*</strong>, Bo Li*, Bowen Zhou*, Yanzhe Shan*, Haishan Lu, ...
+  <span class="pub-card__more-authors">+19</span>
+paper_authors: "Huanyao Zhang*, <strong>Jiepeng Zhou*</strong>, Bo Li*, Bowen Zhou*, Yanzhe Shan*, Haishan Lu, Zhiyong Cao, Jiaoyang Chen, Yuqian Han, Zinan Sheng, Zhengwei Tao, Hao Liang, Jialong Wu, Yang Shi, Yuanpeng He, Jiaye Lin, Qintong Zhang, Guochen Yan, Runhao Zhao, Zhengpin Li, Xiaohan Yu, Lang Mei, Chong Chen, Wentao Zhang, Bin CUI."
+venue: "ICLR'27"
+rating: "CCF A"
+year: 2027
 arxiv_url: "https://arxiv.org/abs/2602.12876"
 scholar_title: "BrowseComp-V3: A Visual, Vertical, and Verifiable Benchmark for Multimodal Browsing Agents"
 bibtex: |-
